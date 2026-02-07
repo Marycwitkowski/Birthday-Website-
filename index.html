@@ -6,7 +6,7 @@
   <title>They Came During the Dust Bowl | Birthday Party</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Special+Elite&family=UnifrakturMaguntia&family=IM+Fell+English+SC&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Special+Elite&family=UnifrakturMaguntia&family=IM+Fell+English+SC&family=Courier+Prime&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -136,32 +136,39 @@
   <section class="rsvp" id="rsvp">
     <div class="container">
       <h2 class="section-title">Report for Duty</h2>
-      <p class="rsvp-intro">Confirm your presence at the containment zone. All respondents will be issued Level 4 clearance.</p>
-      <form class="rsvp-form" onsubmit="handleRSVP(event)">
+      <p class="rsvp-intro">Confirm your presence at the containment zone. All respondents will be issued Level 4 clearance. You may update your response at any time &mdash; simply transmit again.</p>
+      <form class="rsvp-form" id="rsvp-form" action="https://formsubmit.co/Maryc.witkowski@gmail.com" method="POST">
+        <!-- FormSubmit config -->
+        <input type="hidden" name="_subject" value="New RSVP - Alien Depression Birthday Party">
+        <input type="hidden" name="_captcha" value="false">
+        <input type="hidden" name="_template" value="table">
+        <input type="text" name="_honey" style="display:none">
+        <input type="hidden" name="_next" id="form-next-url">
+
         <div class="form-group">
           <label for="name">Agent Name</label>
-          <input type="text" id="name" name="name" placeholder="Your Earth name" required>
+          <input type="text" id="name" name="Agent Name" placeholder="Your Earth name" required>
         </div>
         <div class="form-group">
           <label for="species">Species</label>
-          <select id="species" name="species">
-            <option value="human">Human (allegedly)</option>
-            <option value="alien">Extraterrestrial Visitor</option>
-            <option value="undecided">Prefer Not to Disclose</option>
+          <select id="species" name="Species">
+            <option value="Human (allegedly)">Human (allegedly)</option>
+            <option value="Extraterrestrial Visitor">Extraterrestrial Visitor</option>
+            <option value="Prefer Not to Disclose">Prefer Not to Disclose</option>
           </select>
         </div>
         <div class="form-group">
           <label for="attendance">Will You Attend?</label>
-          <select id="attendance" name="attendance" required>
+          <select id="attendance" name="Attendance" required>
             <option value="">-- Select --</option>
-            <option value="yes">Affirmative - I'll be there</option>
-            <option value="no">Negative - Abducted that evening</option>
-            <option value="maybe">Uncertain - Depends on wormhole traffic</option>
+            <option value="Affirmative - I'll be there">Affirmative - I'll be there</option>
+            <option value="Negative - Abducted that evening">Negative - Abducted that evening</option>
+            <option value="Uncertain - Depends on wormhole traffic">Uncertain - Depends on wormhole traffic</option>
           </select>
         </div>
         <div class="form-group">
           <label for="message">Transmit a Message</label>
-          <textarea id="message" name="message" rows="3" placeholder="Dietary restrictions, song requests, or coordinates to your home planet..."></textarea>
+          <textarea id="message" name="Message" rows="3" placeholder="Dietary restrictions, song requests, or coordinates to your home planet..."></textarea>
         </div>
         <button type="submit" class="submit-btn">
           <span class="btn-text">Transmit RSVP</span>
@@ -171,6 +178,9 @@
       <div class="rsvp-confirmation" id="confirmation" hidden>
         <p>&#x1F4E1; TRANSMISSION RECEIVED</p>
         <p>Your presence has been logged. Report to the Morro Bay Yacht Club. Bring nothing but courage and a strong constitution.</p>
+        <button type="button" class="submit-btn submit-again-btn" onclick="resetForm()">
+          <span class="btn-text">Send Another Transmission</span>
+        </button>
       </div>
     </div>
   </section>
