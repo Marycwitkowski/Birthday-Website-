@@ -1,0 +1,683 @@
+/* ============================================
+   ALIENS INVADE DURING THE GREAT DEPRESSION
+   Birthday Party Website
+   ============================================ */
+
+:root {
+  /* Depression-era drab palette */
+  --dust: #a89272;
+  --dark-dust: #6b5b42;
+  --parchment: #d4c5a0;
+  --faded-paper: #c8b88a;
+  --coal: #2a2318;
+  --charcoal: #3d3429;
+  --sepia: #8b7355;
+
+  /* Alien invasion palette */
+  --slime-green: #39ff14;
+  --slime-teal: #00e5a0;
+  --slime-blue: #00c9db;
+  --alien-glow: #44ffaa;
+  --dark-slime: #0a4a2e;
+
+  /* Shared */
+  --bg-dark: #1a1610;
+  --bg-mid: #252017;
+  --text-light: #d4c5a0;
+  --text-dim: #8b7d65;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Special Elite', 'Courier New', monospace;
+  background-color: var(--bg-dark);
+  color: var(--text-light);
+  overflow-x: hidden;
+  position: relative;
+}
+
+.container {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* ---- SLIME DRIPS ---- */
+.slime-drips {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 0;
+  z-index: 1000;
+  pointer-events: none;
+}
+
+.drip {
+  position: absolute;
+  top: 0;
+  width: 6px;
+  height: 0;
+  background: linear-gradient(to bottom, var(--slime-green), var(--slime-teal), transparent);
+  border-radius: 0 0 50% 50%;
+  animation: dripDown 4s ease-in infinite;
+  opacity: 0.7;
+  filter: drop-shadow(0 0 6px var(--slime-green));
+}
+
+@keyframes dripDown {
+  0% { height: 0; opacity: 0.7; }
+  50% { height: 120px; opacity: 0.5; }
+  100% { height: 0; opacity: 0; }
+}
+
+/* ---- FLOATING UFOS ---- */
+.ufo {
+  position: fixed;
+  font-size: 2rem;
+  z-index: 999;
+  pointer-events: none;
+  opacity: 0.3;
+  filter: drop-shadow(0 0 10px var(--slime-green));
+}
+
+.ufo-1 {
+  animation: floatUfo1 20s linear infinite;
+}
+
+.ufo-2 {
+  animation: floatUfo2 28s linear infinite;
+  font-size: 1.4rem;
+  opacity: 0.2;
+}
+
+.ufo-3 {
+  animation: floatUfo3 15s linear infinite;
+  font-size: 1rem;
+  opacity: 0.15;
+}
+
+@keyframes floatUfo1 {
+  0%   { top: 10%; left: -5%; transform: rotate(0deg); }
+  50%  { top: 30%; }
+  100% { top: 15%; left: 105%; transform: rotate(10deg); }
+}
+
+@keyframes floatUfo2 {
+  0%   { top: 60%; left: 105%; }
+  100% { top: 50%; left: -10%; }
+}
+
+@keyframes floatUfo3 {
+  0%   { top: 5%; left: 40%; transform: scale(1); }
+  50%  { top: 8%; left: 60%; transform: scale(1.3); }
+  100% { top: 5%; left: 40%; transform: scale(1); }
+}
+
+/* ---- HERO SECTION ---- */
+.hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background:
+    radial-gradient(ellipse at 30% 20%, rgba(57, 255, 20, 0.04) 0%, transparent 50%),
+    radial-gradient(ellipse at 70% 80%, rgba(0, 201, 219, 0.03) 0%, transparent 50%),
+    linear-gradient(to bottom, var(--bg-dark), var(--bg-mid));
+  overflow: hidden;
+}
+
+.static-overlay {
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(0, 0, 0, 0.15) 2px,
+    rgba(0, 0, 0, 0.15) 4px
+  );
+  pointer-events: none;
+}
+
+.scan-line {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  background: linear-gradient(to right, transparent, var(--slime-green), var(--slime-teal), transparent);
+  opacity: 0.3;
+  animation: scanDown 6s linear infinite;
+  pointer-events: none;
+}
+
+@keyframes scanDown {
+  0%   { top: -1%; }
+  100% { top: 101%; }
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  padding: 40px 20px;
+}
+
+.top-classified {
+  font-family: 'IM Fell English SC', serif;
+  font-size: 0.85rem;
+  letter-spacing: 6px;
+  color: var(--slime-green);
+  text-shadow: 0 0 10px var(--slime-green);
+  margin-bottom: 30px;
+  animation: flicker 3s infinite;
+}
+
+@keyframes flicker {
+  0%, 100% { opacity: 1; }
+  48% { opacity: 1; }
+  50% { opacity: 0.4; }
+  52% { opacity: 1; }
+  78% { opacity: 1; }
+  80% { opacity: 0.6; }
+  82% { opacity: 1; }
+}
+
+.main-title {
+  font-family: 'UnifrakturMaguntia', cursive;
+  line-height: 1.1;
+  margin-bottom: 20px;
+}
+
+.title-line-1 {
+  display: block;
+  font-size: clamp(2rem, 6vw, 4rem);
+  color: var(--parchment);
+  text-shadow: 2px 2px 0 var(--coal);
+}
+
+.title-line-2 {
+  display: block;
+  font-size: clamp(2.5rem, 8vw, 5.5rem);
+  color: var(--slime-teal);
+  text-shadow:
+    0 0 20px var(--slime-green),
+    0 0 40px rgba(57, 255, 20, 0.3),
+    3px 3px 0 var(--coal);
+}
+
+.subtitle {
+  font-family: 'Special Elite', monospace;
+  font-size: clamp(1rem, 3vw, 1.6rem);
+  color: var(--dust);
+  letter-spacing: 4px;
+  margin-bottom: 40px;
+  text-transform: uppercase;
+}
+
+.hero-date {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 4px;
+  border: 1px solid var(--dark-dust);
+  padding: 16px 32px;
+  background: rgba(42, 35, 24, 0.7);
+}
+
+.date-label {
+  font-size: 0.7rem;
+  letter-spacing: 4px;
+  color: var(--slime-green);
+  text-shadow: 0 0 5px var(--slime-green);
+}
+
+.date-value {
+  font-size: 1.3rem;
+  color: var(--parchment);
+  letter-spacing: 2px;
+}
+
+/* ---- TELEGRAM / TRANSMISSION ---- */
+.transmission {
+  padding: 80px 0;
+  background: linear-gradient(to bottom, var(--bg-mid), var(--coal));
+}
+
+.telegram {
+  max-width: 650px;
+  margin: 0 auto;
+  border: 3px double var(--dark-dust);
+  background: linear-gradient(135deg, var(--charcoal), var(--coal));
+  position: relative;
+}
+
+.telegram::before {
+  content: '';
+  position: absolute;
+  inset: 4px;
+  border: 1px solid var(--dark-dust);
+  pointer-events: none;
+}
+
+.telegram-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 20px;
+  border-bottom: 2px solid var(--dark-dust);
+  background: rgba(107, 91, 66, 0.15);
+}
+
+.telegram-label {
+  font-family: 'IM Fell English SC', serif;
+  font-size: 0.9rem;
+  color: var(--dust);
+  letter-spacing: 3px;
+}
+
+.telegram-class {
+  font-size: 0.7rem;
+  color: var(--slime-green);
+  text-shadow: 0 0 4px var(--slime-green);
+  letter-spacing: 2px;
+}
+
+.telegram-body {
+  padding: 30px 25px;
+}
+
+.telegram-body p {
+  font-size: 0.95rem;
+  line-height: 2;
+  color: var(--parchment);
+  letter-spacing: 1px;
+}
+
+.telegram-footer {
+  padding: 10px 20px;
+  border-top: 2px solid var(--dark-dust);
+  text-align: center;
+}
+
+.telegram-footer span {
+  font-size: 0.8rem;
+  color: #c0392b;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  font-weight: bold;
+}
+
+/* ---- DETAILS SECTION ---- */
+.details {
+  padding: 80px 0;
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(0, 229, 160, 0.03) 0%, transparent 60%),
+    var(--bg-dark);
+}
+
+.section-title {
+  font-family: 'UnifrakturMaguntia', cursive;
+  font-size: clamp(1.8rem, 4vw, 2.8rem);
+  text-align: center;
+  margin-bottom: 50px;
+  color: var(--parchment);
+  text-shadow: 2px 2px 0 var(--coal);
+  position: relative;
+}
+
+.section-title::after {
+  content: '';
+  display: block;
+  width: 80px;
+  height: 2px;
+  background: linear-gradient(to right, transparent, var(--slime-green), transparent);
+  margin: 15px auto 0;
+  box-shadow: 0 0 8px var(--slime-green);
+}
+
+.details-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 24px;
+}
+
+.detail-card {
+  background: linear-gradient(145deg, var(--charcoal), var(--coal));
+  border: 1px solid var(--dark-dust);
+  padding: 30px 20px;
+  text-align: center;
+  position: relative;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.detail-card:hover {
+  border-color: var(--slime-teal);
+  box-shadow: 0 0 20px rgba(0, 229, 160, 0.1), inset 0 0 20px rgba(0, 229, 160, 0.03);
+}
+
+.detail-icon {
+  font-size: 2rem;
+  margin-bottom: 12px;
+}
+
+.detail-card h3 {
+  font-family: 'IM Fell English SC', serif;
+  font-size: 0.8rem;
+  letter-spacing: 3px;
+  color: var(--slime-green);
+  text-shadow: 0 0 4px var(--slime-green);
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+
+.detail-main {
+  font-size: 1.1rem;
+  color: var(--parchment);
+  margin-bottom: 6px;
+}
+
+.detail-sub {
+  font-size: 0.8rem;
+  color: var(--text-dim);
+}
+
+/* ---- NEWSPAPER SECTION ---- */
+.expect {
+  padding: 80px 0;
+  background: linear-gradient(to bottom, var(--bg-dark), var(--bg-mid));
+}
+
+.newspaper {
+  background: var(--parchment);
+  color: var(--coal);
+  padding: 0;
+  max-width: 800px;
+  margin: 0 auto;
+  box-shadow:
+    4px 4px 0 var(--dark-dust),
+    inset 0 0 60px rgba(107, 91, 66, 0.2);
+  position: relative;
+}
+
+.newspaper::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: url("data:image/svg+xml,%3Csvg width='100' height='100' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events: none;
+}
+
+.newspaper-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 25px;
+  border-bottom: 3px double var(--coal);
+}
+
+.newspaper-name {
+  font-family: 'UnifrakturMaguntia', cursive;
+  font-size: 1.3rem;
+  color: var(--coal);
+}
+
+.newspaper-date {
+  font-family: 'IM Fell English SC', serif;
+  font-size: 0.8rem;
+  color: #c0392b;
+  letter-spacing: 2px;
+}
+
+.newspaper-headline {
+  font-family: 'IM Fell English SC', serif;
+  font-size: clamp(1.1rem, 3vw, 1.6rem);
+  text-align: center;
+  padding: 20px 25px;
+  border-bottom: 1px solid var(--sepia);
+  line-height: 1.4;
+  color: var(--coal);
+}
+
+.newspaper-columns {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 0;
+}
+
+.newspaper-col {
+  padding: 20px;
+  border-right: 1px solid var(--sepia);
+  font-family: 'Special Elite', monospace;
+}
+
+.newspaper-col:last-child {
+  border-right: none;
+}
+
+.newspaper-col h4 {
+  font-family: 'IM Fell English SC', serif;
+  font-size: 0.9rem;
+  margin-bottom: 10px;
+  color: var(--coal);
+  letter-spacing: 1px;
+}
+
+.newspaper-col p {
+  font-size: 0.8rem;
+  line-height: 1.7;
+  color: var(--charcoal);
+}
+
+/* ---- RSVP SECTION ---- */
+.rsvp {
+  padding: 80px 0;
+  background:
+    radial-gradient(ellipse at 50% 100%, rgba(57, 255, 20, 0.04) 0%, transparent 50%),
+    var(--bg-dark);
+}
+
+.rsvp-intro {
+  text-align: center;
+  max-width: 500px;
+  margin: 0 auto 40px;
+  color: var(--text-dim);
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+.rsvp-form {
+  max-width: 500px;
+  margin: 0 auto;
+}
+
+.form-group {
+  margin-bottom: 24px;
+}
+
+.form-group label {
+  display: block;
+  font-family: 'IM Fell English SC', serif;
+  font-size: 0.8rem;
+  letter-spacing: 2px;
+  color: var(--dust);
+  margin-bottom: 8px;
+  text-transform: uppercase;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  padding: 12px 16px;
+  font-family: 'Special Elite', monospace;
+  font-size: 0.95rem;
+  background: var(--charcoal);
+  border: 1px solid var(--dark-dust);
+  color: var(--parchment);
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: var(--slime-teal);
+  box-shadow: 0 0 10px rgba(0, 229, 160, 0.15);
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+  color: var(--text-dim);
+  opacity: 0.6;
+}
+
+.form-group select {
+  cursor: pointer;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23a89272' fill='none' stroke-width='1.5'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+}
+
+.form-group select option {
+  background: var(--coal);
+  color: var(--parchment);
+}
+
+.submit-btn {
+  display: block;
+  width: 100%;
+  padding: 16px;
+  font-family: 'IM Fell English SC', serif;
+  font-size: 1rem;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  background: linear-gradient(to right, var(--dark-slime), rgba(0, 229, 160, 0.2));
+  color: var(--slime-green);
+  border: 1px solid var(--slime-green);
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s ease;
+  text-shadow: 0 0 6px var(--slime-green);
+}
+
+.submit-btn:hover {
+  background: linear-gradient(to right, rgba(57, 255, 20, 0.15), rgba(0, 229, 160, 0.25));
+  box-shadow: 0 0 20px rgba(57, 255, 20, 0.2);
+}
+
+.submit-btn .btn-static {
+  display: none;
+}
+
+.rsvp-confirmation {
+  max-width: 500px;
+  margin: 30px auto 0;
+  text-align: center;
+  padding: 25px;
+  border: 1px solid var(--slime-green);
+  background: rgba(10, 74, 46, 0.2);
+}
+
+.rsvp-confirmation p:first-child {
+  font-size: 1.2rem;
+  color: var(--slime-green);
+  text-shadow: 0 0 8px var(--slime-green);
+  margin-bottom: 12px;
+  letter-spacing: 3px;
+}
+
+.rsvp-confirmation p:last-child {
+  font-size: 0.85rem;
+  color: var(--text-dim);
+  line-height: 1.6;
+}
+
+/* ---- FOOTER ---- */
+.site-footer {
+  padding: 50px 0 30px;
+  text-align: center;
+  background: var(--coal);
+  border-top: 1px solid var(--dark-dust);
+  position: relative;
+}
+
+.footer-slime {
+  position: absolute;
+  top: -3px;
+  left: 0;
+  width: 100%;
+  height: 6px;
+  background: linear-gradient(to right,
+    transparent 0%,
+    var(--slime-green) 20%,
+    var(--slime-teal) 50%,
+    var(--slime-blue) 80%,
+    transparent 100%
+  );
+  opacity: 0.4;
+  filter: blur(2px);
+}
+
+.footer-warning {
+  font-size: 0.75rem;
+  color: #c0392b;
+  letter-spacing: 4px;
+  margin-bottom: 12px;
+}
+
+.footer-text {
+  font-size: 0.75rem;
+  color: var(--text-dim);
+  line-height: 1.8;
+}
+
+/* ---- RESPONSIVE ---- */
+@media (max-width: 600px) {
+  .telegram-header {
+    flex-direction: column;
+    gap: 6px;
+    text-align: center;
+  }
+
+  .newspaper-columns {
+    grid-template-columns: 1fr;
+  }
+
+  .newspaper-col {
+    border-right: none;
+    border-bottom: 1px solid var(--sepia);
+  }
+
+  .newspaper-col:last-child {
+    border-bottom: none;
+  }
+
+  .newspaper-header {
+    flex-direction: column;
+    gap: 6px;
+    text-align: center;
+  }
+
+  .details-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 400px) {
+  .details-grid {
+    grid-template-columns: 1fr;
+  }
+}
