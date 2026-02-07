@@ -1,10 +1,37 @@
-/* RSVP form handler */
-function handleRSVP(event) {
-  event.preventDefault();
-  var form = event.target;
+/* Set the _next hidden field to redirect back to this page with a success param */
+(function () {
+  var nextField = document.getElementById('form-next-url');
+  if (nextField) {
+    nextField.value = window.location.href.split('?')[0] + '?rsvp=success#rsvp';
+  }
+})();
+
+/* On page load, check if we're returning from a successful FormSubmit submission */
+(function () {
+  var params = new URLSearchParams(window.location.search);
+  if (params.get('rsvp') === 'success') {
+    var form = document.getElementById('rsvp-form');
+    var confirmation = document.getElementById('confirmation');
+    if (form && confirmation) {
+      form.style.display = 'none';
+      confirmation.hidden = false;
+    }
+    /* Clean up the URL without reloading */
+    if (window.history.replaceState) {
+      window.history.replaceState({}, document.title, window.location.pathname + '#rsvp');
+    }
+  }
+})();
+
+/* Reset form to allow another RSVP submission */
+function resetForm() {
+  var form = document.getElementById('rsvp-form');
   var confirmation = document.getElementById('confirmation');
-  form.style.display = 'none';
-  confirmation.hidden = false;
+  if (form && confirmation) {
+    form.reset();
+    form.style.display = '';
+    confirmation.hidden = true;
+  }
 }
 
 /* Subtle parallax on hero for mouse movement */
