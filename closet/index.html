@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cher's Closet ✨</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+</head>
+<body>
+
+  <!-- ===== HEADER ===== -->
+  <header class="app-header">
+    <div class="header-content">
+      <div class="app-logo">
+        <span class="logo-icon">👗</span>
+        <h1>Cher's Closet</h1>
+      </div>
+      <button class="settings-btn" onclick="openSettings()" aria-label="Settings">⚙️</button>
+    </div>
+    <nav class="app-nav" role="navigation">
+      <button class="nav-btn active" onclick="showView('closet')" id="nav-closet">My Closet</button>
+      <button class="nav-btn" onclick="showView('builder')" id="nav-builder">Build Outfit</button>
+      <button class="nav-btn" onclick="showView('outfits')" id="nav-outfits">My Outfits</button>
+    </nav>
+  </header>
+
+  <!-- ===== MAIN ===== -->
+  <main class="app-main">
+
+    <!-- MY CLOSET VIEW -->
+    <section id="view-closet" class="view active">
+      <div class="view-header">
+        <div class="filter-bar" role="group" aria-label="Filter by category">
+          <button class="filter-btn active" onclick="filterCategory('all', this)">All</button>
+          <button class="filter-btn" onclick="filterCategory('tops', this)">Tops</button>
+          <button class="filter-btn" onclick="filterCategory('bottoms', this)">Bottoms</button>
+          <button class="filter-btn" onclick="filterCategory('dresses', this)">Dresses</button>
+          <button class="filter-btn" onclick="filterCategory('outerwear', this)">Outerwear</button>
+          <button class="filter-btn" onclick="filterCategory('shoes', this)">Shoes</button>
+          <button class="filter-btn" onclick="filterCategory('accessories', this)">Accessories</button>
+          <button class="filter-btn" onclick="filterCategory('bags', this)">Bags</button>
+        </div>
+        <button class="add-btn" onclick="openAddItem()">+ Add Item</button>
+      </div>
+      <div class="clothing-grid" id="clothing-grid"></div>
+      <div class="empty-state" id="closet-empty">
+        <div class="empty-icon">👗</div>
+        <h2>Your closet is empty!</h2>
+        <p>Start building your digital wardrobe</p>
+        <button class="btn-primary" onclick="openAddItem()">Add Your First Item</button>
+      </div>
+    </section>
+
+    <!-- OUTFIT BUILDER VIEW -->
+    <section id="view-builder" class="view">
+      <div class="builder-container">
+        <div class="outfit-canvas">
+          <h2 class="builder-title">✨ Build Your Look ✨</h2>
+          <div class="outfit-slots">
+            <div class="slot-row">
+              <div class="outfit-slot" id="slot-outerwear" onclick="selectForSlot('outerwear')" role="button" aria-label="Select outerwear">
+                <div class="slot-placeholder"><span class="slot-icon">🧥</span><span>Outerwear</span></div>
+              </div>
+            </div>
+            <div class="slot-row">
+              <div class="outfit-slot" id="slot-tops" onclick="selectForSlot('tops')" role="button" aria-label="Select top">
+                <div class="slot-placeholder"><span class="slot-icon">👚</span><span>Top</span></div>
+              </div>
+              <div class="outfit-slot" id="slot-dresses" onclick="selectForSlot('dresses')" role="button" aria-label="Select dress">
+                <div class="slot-placeholder"><span class="slot-icon">👗</span><span>Dress</span></div>
+              </div>
+            </div>
+            <div class="slot-row">
+              <div class="outfit-slot" id="slot-bottoms" onclick="selectForSlot('bottoms')" role="button" aria-label="Select bottom">
+                <div class="slot-placeholder"><span class="slot-icon">👖</span><span>Bottom</span></div>
+              </div>
+              <div class="outfit-slot" id="slot-shoes" onclick="selectForSlot('shoes')" role="button" aria-label="Select shoes">
+                <div class="slot-placeholder"><span class="slot-icon">👠</span><span>Shoes</span></div>
+              </div>
+            </div>
+            <div class="slot-row">
+              <div class="outfit-slot" id="slot-accessories" onclick="selectForSlot('accessories')" role="button" aria-label="Select accessories">
+                <div class="slot-placeholder"><span class="slot-icon">💍</span><span>Accessories</span></div>
+              </div>
+              <div class="outfit-slot" id="slot-bags" onclick="selectForSlot('bags')" role="button" aria-label="Select bag">
+                <div class="slot-placeholder"><span class="slot-icon">👜</span><span>Bag</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="builder-actions">
+            <button class="btn-secondary" onclick="clearOutfit()">Clear All</button>
+            <button class="btn-primary" onclick="saveCurrentOutfit()">Save Outfit 💾</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MY OUTFITS VIEW -->
+    <section id="view-outfits" class="view">
+      <div class="outfits-header">
+        <h2>My Outfits</h2>
+      </div>
+      <div class="outfits-grid" id="outfits-grid"></div>
+      <div class="empty-state" id="outfits-empty">
+        <div class="empty-icon">✨</div>
+        <h2>No outfits yet!</h2>
+        <p>Head to the outfit builder to create your first look</p>
+        <button class="btn-primary" onclick="showView('builder')">Build an Outfit</button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===== MODALS ===== -->
+
+  <!-- Add Item Modal -->
+  <div class="modal-overlay" id="modal-add-item" onclick="closeModalOnOverlay(event,'modal-add-item')">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="add-item-title">
+      <div class="modal-header">
+        <h2 id="add-item-title">Add to Closet</h2>
+        <button class="modal-close" onclick="closeModal('modal-add-item')" aria-label="Close">×</button>
+      </div>
+      <div class="modal-body">
+        <div class="upload-options">
+          <button class="upload-option" onclick="document.getElementById('file-upload').click()">
+            <span class="upload-icon">📷</span>
+            <span>Upload Photo</span>
+          </button>
+          <button class="upload-option" onclick="openGooglePhotos()">
+            <span class="upload-icon">☁️</span>
+            <span>Google Photos</span>
+          </button>
+        </div>
+        <input type="file" id="file-upload" accept="image/*" onchange="handleFileUpload(event)" style="display:none">
+
+        <!-- Drop zone -->
+        <div class="drop-zone" id="drop-zone">
+          <span>or drag & drop an image here</span>
+        </div>
+
+        <div class="item-preview" id="item-preview">
+          <img id="preview-image" src="" alt="Preview">
+          <button class="change-photo-btn" onclick="document.getElementById('file-upload').click()">Change Photo</button>
+        </div>
+
+        <div class="item-form" id="item-form">
+          <div class="form-group">
+            <label for="item-name">Item Name</label>
+            <input type="text" id="item-name" placeholder="e.g., Plaid Blazer">
+          </div>
+          <div class="form-group">
+            <label for="item-category">Category</label>
+            <select id="item-category">
+              <option value="tops">Tops</option>
+              <option value="bottoms">Bottoms</option>
+              <option value="dresses">Dresses</option>
+              <option value="outerwear">Outerwear</option>
+              <option value="shoes">Shoes</option>
+              <option value="accessories">Accessories</option>
+              <option value="bags">Bags</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="item-color">Color / Pattern</label>
+            <input type="text" id="item-color" placeholder="e.g., Yellow Plaid">
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-secondary" onclick="closeModal('modal-add-item')">Cancel</button>
+        <button class="btn-primary" id="save-item-btn" onclick="saveItem()" disabled>Add to Closet ✨</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Edit Item Modal -->
+  <div class="modal-overlay" id="modal-edit-item" onclick="closeModalOnOverlay(event,'modal-edit-item')">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="edit-item-title">
+      <div class="modal-header">
+        <h2 id="edit-item-title">Edit Item</h2>
+        <button class="modal-close" onclick="closeModal('modal-edit-item')" aria-label="Close">×</button>
+      </div>
+      <div class="modal-body">
+        <div class="item-preview" id="edit-item-preview" style="display:block">
+          <img id="edit-preview-image" src="" alt="Preview">
+        </div>
+        <div class="form-group">
+          <label for="edit-item-name">Item Name</label>
+          <input type="text" id="edit-item-name" placeholder="e.g., Plaid Blazer">
+        </div>
+        <div class="form-group">
+          <label for="edit-item-category">Category</label>
+          <select id="edit-item-category">
+            <option value="tops">Tops</option>
+            <option value="bottoms">Bottoms</option>
+            <option value="dresses">Dresses</option>
+            <option value="outerwear">Outerwear</option>
+            <option value="shoes">Shoes</option>
+            <option value="accessories">Accessories</option>
+            <option value="bags">Bags</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="edit-item-color">Color / Pattern</label>
+          <input type="text" id="edit-item-color" placeholder="e.g., Yellow Plaid">
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-danger" onclick="deleteEditingItem()">Delete</button>
+        <button class="btn-secondary" onclick="closeModal('modal-edit-item')">Cancel</button>
+        <button class="btn-primary" onclick="saveEditItem()">Save Changes</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Category Picker Modal (outfit builder) -->
+  <div class="modal-overlay" id="modal-picker" onclick="closeModalOnOverlay(event,'modal-picker')">
+    <div class="modal modal-large" role="dialog" aria-modal="true">
+      <div class="modal-header">
+        <h2 id="picker-title">Select Item</h2>
+        <button class="modal-close" onclick="closeModal('modal-picker')" aria-label="Close">×</button>
+      </div>
+      <div class="modal-body">
+        <div class="picker-grid" id="picker-grid"></div>
+        <div class="picker-empty" id="picker-empty">
+          <p>No items in this category yet.</p>
+          <button class="btn-primary" onclick="closeModal('modal-picker'); openAddItem()">+ Add Items</button>
+        </div>
+        <div class="picker-actions" id="picker-remove-action">
+          <button class="btn-secondary" onclick="removeFromSlot()">Remove from Outfit</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Save Outfit Modal -->
+  <div class="modal-overlay" id="modal-save-outfit" onclick="closeModalOnOverlay(event,'modal-save-outfit')">
+    <div class="modal" role="dialog" aria-modal="true">
+      <div class="modal-header">
+        <h2>Save This Outfit 💅</h2>
+        <button class="modal-close" onclick="closeModal('modal-save-outfit')" aria-label="Close">×</button>
+      </div>
+      <div class="modal-body">
+        <div class="outfit-save-preview" id="outfit-save-preview"></div>
+        <div class="form-group">
+          <label for="outfit-name">Outfit Name</label>
+          <input type="text" id="outfit-name" placeholder="e.g., Monday Vibes, Date Night Look">
+        </div>
+        <div class="form-group">
+          <label for="outfit-notes">Styling Notes (optional)</label>
+          <textarea id="outfit-notes" placeholder="Where would you wear this? Any styling tips?"></textarea>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-secondary" onclick="closeModal('modal-save-outfit')">Cancel</button>
+        <button class="btn-primary" onclick="confirmSaveOutfit()">Save Outfit ✨</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- View Outfit Modal -->
+  <div class="modal-overlay" id="modal-view-outfit" onclick="closeModalOnOverlay(event,'modal-view-outfit')">
+    <div class="modal modal-large" role="dialog" aria-modal="true">
+      <div class="modal-header">
+        <h2 id="view-outfit-title">Outfit</h2>
+        <button class="modal-close" onclick="closeModal('modal-view-outfit')" aria-label="Close">×</button>
+      </div>
+      <div class="modal-body">
+        <div class="outfit-detail-grid" id="outfit-detail-grid"></div>
+        <div class="outfit-notes-display" id="outfit-notes-display"></div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-danger" onclick="deleteCurrentOutfit()">Delete</button>
+        <button class="btn-secondary" onclick="editOutfitInBuilder()">Edit in Builder</button>
+        <button class="btn-secondary" onclick="closeModal('modal-view-outfit')">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Google Photos Modal -->
+  <div class="modal-overlay" id="modal-google-photos" onclick="closeModalOnOverlay(event,'modal-google-photos')">
+    <div class="modal modal-large" role="dialog" aria-modal="true">
+      <div class="modal-header">
+        <h2>Import from Google Photos</h2>
+        <button class="modal-close" onclick="closeModal('modal-google-photos')" aria-label="Close">×</button>
+      </div>
+      <div class="modal-body">
+
+        <!-- Auth setup section -->
+        <div id="google-auth-section">
+          <div class="google-setup-card">
+            <div class="google-setup-icon">☁️</div>
+            <h3>Connect Google Photos</h3>
+            <p>To import photos, you need a Google OAuth Client ID. Here's how:</p>
+            <ol class="setup-steps">
+              <li>Go to <strong>console.cloud.google.com</strong></li>
+              <li>Create a project &amp; enable <strong>Photos Library API</strong></li>
+              <li>Create <strong>OAuth 2.0 credentials</strong> (Web Application)</li>
+              <li>Add this page's URL to <strong>Authorized JavaScript origins</strong></li>
+              <li>Paste your Client ID below</li>
+            </ol>
+            <div class="form-group">
+              <label for="google-client-id">Google OAuth Client ID</label>
+              <input type="text" id="google-client-id" placeholder="xxxxxxxx.apps.googleusercontent.com">
+              <small>Stored locally on your device only — never sent anywhere</small>
+            </div>
+            <button class="btn-primary google-connect-btn" onclick="connectGooglePhotos()">
+              Connect Google Photos
+            </button>
+          </div>
+        </div>
+
+        <!-- Photos grid section -->
+        <div id="google-photos-grid-section" style="display:none">
+          <div class="google-photos-toolbar">
+            <div class="selection-info" id="selection-info">Select photos to import</div>
+            <div class="toolbar-actions">
+              <button class="btn-secondary btn-sm" onclick="disconnectGoogle()">Disconnect</button>
+              <button class="btn-primary btn-sm" onclick="importSelectedPhotos()">Import Selected</button>
+            </div>
+          </div>
+          <div class="photos-grid" id="google-photos-grid"></div>
+          <div class="photos-loading" id="photos-loading">
+            <div class="loading-spinner"></div>
+            Loading your photos...
+          </div>
+          <div class="photos-error" id="photos-error" style="display:none">
+            <span id="photos-error-msg"></span>
+            <button class="btn-secondary btn-sm" onclick="loadGooglePhotos()">Retry</button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- Settings Modal -->
+  <div class="modal-overlay" id="modal-settings" onclick="closeModalOnOverlay(event,'modal-settings')">
+    <div class="modal" role="dialog" aria-modal="true">
+      <div class="modal-header">
+        <h2>Settings ⚙️</h2>
+        <button class="modal-close" onclick="closeModal('modal-settings')" aria-label="Close">×</button>
+      </div>
+      <div class="modal-body">
+        <div class="settings-section">
+          <h3>Google Photos Integration</h3>
+          <div class="form-group">
+            <label for="settings-client-id">Google OAuth Client ID</label>
+            <input type="text" id="settings-client-id" placeholder="xxxxxxxx.apps.googleusercontent.com">
+            <small>Required to import photos from Google Photos</small>
+          </div>
+          <button class="btn-primary btn-sm" onclick="saveSettings()">Save</button>
+        </div>
+        <div class="settings-section">
+          <h3>Storage Info</h3>
+          <div class="storage-info" id="storage-info">Calculating...</div>
+        </div>
+        <div class="settings-section danger-zone">
+          <h3>Danger Zone</h3>
+          <p class="danger-warning">This will permanently delete all your clothing items and saved outfits.</p>
+          <button class="btn-danger" onclick="clearAllData()">Delete All Data</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
